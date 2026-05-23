@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOLT Score Test · Underwave Training</title>
+<style>
+  :root{
+    --navy-d:#111F40;
+    --navy:#1C345E;
+    --yellow:#F4C616;
+    --light-blue:#EEF3FA;
+    --paper:#FFFFFF;
+    --ink:#20242E;
+    --muted:#6B7488;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--navy-d);font-family:Arial,Helvetica,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:640px;margin:0 auto;padding:0 0 60px;}
+
+  /* HERO */
+  .hero{background:var(--navy-d);color:#fff;padding:54px 28px 40px;text-align:center;}
+  .brand{color:var(--yellow);font-weight:bold;font-size:13px;letter-spacing:2px;margin-bottom:18px;}
+  .hero h1{font-size:34px;line-height:1.05;letter-spacing:.5px;margin-bottom:6px;}
+  .hero h1 .y{color:var(--yellow);}
+  .hero .sub{color:var(--yellow);font-size:15px;font-weight:bold;letter-spacing:1px;margin-bottom:22px;}
+  .hero p{color:#D7DEEA;font-size:15px;line-height:1.55;max-width:490px;margin:0 auto;}
+
+  .section-pad{padding:26px 22px 0;}
+
+  /* STEPS */
+  .steps-title{color:#fff;font-weight:bold;font-size:13px;letter-spacing:1.5px;background:var(--navy);
+               padding:10px 18px;border-radius:8px 8px 0 0;}
+  .steps{background:var(--paper);border:1px solid #E4E8EF;border-top:none;border-radius:0 0 10px 10px;padding:6px 8px 14px;}
+  .step{display:flex;gap:14px;align-items:flex-start;padding:12px 12px;border-bottom:1px solid #EEF0F4;}
+  .step:last-child{border-bottom:none;}
+  .step .n{flex:0 0 26px;width:26px;height:26px;background:var(--navy-d);color:var(--yellow);
+           border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;}
+  .step .t{font-size:14.5px;line-height:1.45;color:var(--ink);}
+  .step .t b{color:var(--navy-d);}
+
+  .warn{background:var(--light-blue);border-left:5px solid var(--navy);padding:13px 18px;
+        margin:14px 0 0;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--navy);line-height:1.5;}
+  .warn b{color:var(--navy-d);}
+
+  /* INPUT */
+  .inputcard{background:var(--navy-d);border-radius:12px;padding:26px 24px;margin:26px 22px 0;text-align:center;}
+  .inputcard label{color:#fff;font-size:16px;display:block;margin-bottom:16px;line-height:1.4;}
+  .inputcard label b{color:var(--yellow);}
+  .field{display:flex;align-items:center;justify-content:center;gap:12px;}
+  .field input{width:130px;font-size:34px;font-weight:bold;text-align:center;padding:10px;
+               border:2px solid var(--yellow);border-radius:10px;background:#fff;color:var(--navy-d);
+               font-family:inherit;-moz-appearance:textfield;}
+  .field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .field .unit{color:#D7DEEA;font-size:16px;}
+  .btn{margin-top:20px;background:var(--yellow);color:var(--navy-d);border:none;font-weight:bold;
+       font-size:16px;letter-spacing:.4px;padding:14px 30px;border-radius:8px;cursor:pointer;
+       font-family:inherit;transition:transform .1s,opacity .15s;width:100%;}
+  .btn:active{transform:scale(.98);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+
+  /* RESULT */
+  .result{display:none;padding:26px 22px 0;}
+  .result.show{display:block;}
+  .rcard{border-radius:12px;overflow:hidden;border:1px solid #E4E8EF;}
+  .rhead{padding:22px 24px;color:#fff;}
+  .rhead .score{font-size:13px;letter-spacing:1.5px;opacity:.9;margin-bottom:6px;text-transform:uppercase;}
+  .rhead .num{font-size:40px;font-weight:bold;line-height:1;margin-bottom:8px;}
+  .rhead .title{font-size:22px;font-weight:bold;line-height:1.1;}
+  .rbody{background:var(--paper);padding:22px 24px;font-size:15.5px;line-height:1.6;color:var(--ink);}
+  .rbody .imp{display:block;margin-top:12px;padding-top:12px;border-top:1px solid #EEF0F4;color:var(--navy);font-size:14.5px;}
+  .rbody .imp b{color:var(--navy-d);}
+
+  /* scale bar */
+  .scale{display:flex;margin:18px 0 0;border-radius:6px;overflow:hidden;height:34px;font-size:11px;font-weight:bold;}
+  .scale div{display:flex;align-items:center;justify-content:center;color:#fff;position:relative;}
+  .scale .mark{position:absolute;top:-7px;width:0;height:0;border-left:7px solid transparent;
+               border-right:7px solid transparent;border-top:9px solid var(--navy-d);display:none;}
+  .scale .active .mark{display:block;}
+
+  .cta{background:var(--navy-d);color:#fff;text-align:center;padding:30px 26px;margin:26px 22px 0;border-radius:12px;}
+  .cta h3{color:var(--yellow);font-size:19px;line-height:1.25;margin-bottom:10px;}
+  .cta p{color:#D7DEEA;font-size:15px;line-height:1.55;margin-bottom:20px;}
+  .cta .kw{display:inline-block;background:var(--yellow);color:var(--navy-d);font-weight:bold;
+           font-size:17px;letter-spacing:2px;padding:13px 30px;border-radius:8px;}
+  .cta .small{color:#9AA4B8;font-size:12.5px;margin-top:18px;letter-spacing:.5px;}
+
+  .retake{display:block;margin:18px auto 0;background:none;border:none;color:var(--muted);
+          font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit;}
+  .footer{text-align:center;color:#8A93A6;font-size:12px;padding:30px 22px 0;letter-spacing:.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="brand">UNDERWAVE TRAINING®</div>
+    <h1>TU <span class="y">BOLT SCORE</span></h1>
+    <div class="sub">¿CUÁNTA TOLERANCIA AL CO₂ TENÉS EN REPOSO?</div>
+    <p>El BOLT no mide cuánto aguantás. Mide qué tan rápido tu cuerpo te pide aire — y eso predice tu calma bajo el agua. Un número. 20 segundos. Medilo bien y descubrí dónde estás.</p>
+  </div>
+
+  <div class="section-pad">
+    <div class="steps-title">CÓMO MEDIRTE (HACELO BIEN O EL NÚMERO NO SIRVE)</div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">En <b>reposo</b>, sentado y tranquilo. No después de entrenar ni agitado.</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Respirá normal durante 1 minuto. Después hacé una <b>exhalación normal</b> — NO vacíes los pulmones a fondo.</div></div>
+      <div class="step"><div class="n">3</div><div class="t">Pinzá la nariz y arrancá el cronómetro.</div></div>
+      <div class="step"><div class="n">4</div><div class="t">Contá hasta la <b>primera sensación de aire</b> (no hasta el límite máximo). Ahí parás.</div></div>
+      <div class="step"><div class="n">5</div><div class="t">Si podés, repetilo una segunda vez y promediá — vas a tener un número más sólido.</div></div>
+    </div>
+    <div class="warn"><b>Importante:</b> el primer impulso es esa primera sensación de aire — a veces se siente como ganas de tragar saliva o una opresión en el cuello. No aguantes a la fuerza — eso falsea el número.</div>
+  </div>
+
+  <div class="inputcard">
+    <label>Ingresá tu <b>BOLT promedio</b> en segundos:</label>
+    <div class="field">
+      <input type="number" id="bolt" min="0" max="120" placeholder="00" inputmode="numeric">
+      <span class="unit">segundos</span>
+    </div>
+    <button class="btn" id="seeResult" disabled>Ver mi resultado →</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="rcard">
+      <div class="rhead" id="rhead">
+        <div class="score" id="rscore"></div>
+        <div class="num" id="rnum"></div>
+        <div class="title" id="rtitle"></div>
+      </div>
+      <div class="rbody">
+        <span id="rbody"></span>
+        <span class="imp" id="rimp"></span>
+        <div class="scale" id="scale"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h3>El BOLT no es un don. Es una adaptación — y las adaptaciones se entrenan.</h3>
+      <p>Si querés saber cómo subir el tuyo y qué significa para tu agua, escribime esta palabra por DM:</p>
+      <div class="kw">PROTOCOLO</div>
+      <div class="small">UNDERWAVE TRAINING® · Respiración, apnea y control mental para el agua</div>
+    </div>
+
+    <button class="retake" id="retake">↺ Volver a medir</button>
+  </div>
+
+  <div class="footer">underwavetraining.com · @underwave.training</div>
+</div>
+
+<script>
+  var levels = [
+    { min:0,  max:9,   color:"#791F1F", score:"MENOS DE 10 SEG", title:"Muy limitado",
+      body:"Tu sistema nervioso reacciona al CO₂ muy rápido. Genera urgencia de respirar cuando todavía hay oxígeno de sobra. Es el rango más común en surfistas que nunca entrenaron la respiración — y el que más se asocia a pánico en hold-downs que no eran peligrosos.",
+      imp:"<b>Buena noticia:</b> es el rango que más rápido mejora con trabajo específico de CO₂ en seco." },
+    { min:10, max:20,  color:"#A32D2D", score:"11 – 20 SEG", title:"Bajo",
+      body:"Tolerancia al CO₂ limitada. Tu cuerpo te pide aire antes de lo necesario. Manejás situaciones tranquilas, pero bajo presión real (un set grande, un revolcón) el margen se te acaba rápido.",
+      imp:"<b>Implicación:</b> priorizar respiración funcional y tablas de CO₂. El número debería subir ~5 seg cada 2-3 semanas de trabajo constante." },
+    { min:21, max:30,  color:"#BA7517", score:"21 – 30 SEG", title:"Medio",
+      body:"Tolerancia moderada. Respirás tranquilo en reposo, pero la sensibilidad al CO₂ sigue alta bajo esfuerzo. Hay margen de mejora significativo hacia adelante.",
+      imp:"<b>Implicación:</b> progresión estándar, trabajo de CO₂ bajo esfuerzo. Vas bien encaminado." },
+    { min:31, max:50,  color:"#1D9E75", score:"31 – 50 SEG", title:"Muy bueno",
+      body:"Buena tolerancia al CO₂. Tu sistema nervioso está entrenado y respirás de forma eficiente en reposo. Tenés una base sólida para el agua — el siguiente nivel está en cómo trasladás esa calma bajo esfuerzo real.",
+      imp:"<b>Implicación:</b> el cuello de botella ya no es el reposo. El trabajo está en el agua dinámica y el rendimiento bajo presión." },
+    { min:51, max:120, color:"#0F6E56", score:"51+ SEG", title:"Alto rendimiento",
+      body:"Nivel de élite. Tu eficiencia respiratoria está por encima del estándar y tu cuerpo gestiona el CO₂ de forma excepcional. El reposo no es tu límite — todo tu margen de mejora está en el agua dinámica y el rendimiento bajo presión.",
+      imp:"<b>Implicación:</b> el reposo no es tu límite. Foco total en traslado al agua y rendimiento bajo esfuerzo." }
+  ];
+
+  var scaleSeg = [
+    {label:"<10", color:"#791F1F"},
+    {label:"11-20", color:"#A32D2D"},
+    {label:"21-30", color:"#BA7517"},
+    {label:"31-50", color:"#1D9E75"},
+    {label:"51+", color:"#0F6E56"}
+  ];
+
+  var input = document.getElementById('bolt');
+  var seeBtn = document.getElementById('seeResult');
+
+  input.addEventListener('input', function(){
+    var v = input.value.trim();
+    seeBtn.disabled = !(v !== "" && Number(v) >= 0);
+  });
+
+  function levelIndex(v){
+    for(var i=0;i<levels.length;i++){ if(v>=levels[i].min && v<=levels[i].max) return i; }
+    return levels.length-1;
+  }
+
+  seeBtn.addEventListener('click', function(){
+    var v = Math.round(Number(input.value));
+    var idx = levelIndex(v);
+    var r = levels[idx];
+    document.getElementById('rscore').textContent = r.score;
+    document.getElementById('rnum').textContent = v + " seg";
+    document.getElementById('rtitle').textContent = r.title;
+    document.getElementById('rbody').textContent = r.body;
+    document.getElementById('rimp').innerHTML = r.imp;
+    document.getElementById('rhead').style.background = r.color;
+
+    var scale = document.getElementById('scale');
+    scale.innerHTML = "";
+    scaleSeg.forEach(function(s,i){
+      var d = document.createElement('div');
+      d.style.background = s.color;
+      d.style.flex = "1";
+      d.className = (i===idx) ? "active" : "";
+      d.innerHTML = '<span class="mark"></span>'+s.label;
+      scale.appendChild(d);
+    });
+
+    document.getElementById('result').classList.add('show');
+    document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('retake').addEventListener('click', function(){
+    input.value = "";
+    seeBtn.disabled = true;
+    document.getElementById('result').classList.remove('show');
+    document.querySelector('.hero').scrollIntoView({behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
